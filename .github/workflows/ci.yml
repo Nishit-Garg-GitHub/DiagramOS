@@ -5,6 +5,13 @@ on:
   pull_request:
 
 jobs:
+  backend-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build backend container
+        run: docker build --file backend/Dockerfile --tag diagramos-api:ci .
+
   backend:
     runs-on: ubuntu-latest
     steps:

@@ -37,7 +37,11 @@ Health endpoints:
 5. Set `ALLOWED_ORIGINS=https://<vercel-project>.vercel.app`.
 6. Verify `/health` and `/ready` over HTTPS.
 
-The repository includes `render.yaml` as a starting service configuration.
+The image uses the Python 3.12 Debian Bookworm slim variant so the Tesseract and Leptonica runtime package names stay consistent. The build stage installs compiler headers needed if `tesserocr` must compile from source. The runtime stage retains OpenCV's headless shared libraries, Tesseract/Leptonica, bundled English OCR data from `tessdata.fast-eng`, and Noto fonts.
+
+The container listens on `0.0.0.0` and uses `${PORT}` when supplied by the platform (falling back to 10000). Render's health check is `/health`; provider configuration can additionally be checked at `/ready`.
+
+The repository includes `render.yaml` as a starting service configuration. The backend reads the frontend allowlist from `ALLOWED_ORIGINS` (comma-separated); it also supports the older `ALLOWED_ORIGIN` single-origin variable.
 
 ## Railway
 
