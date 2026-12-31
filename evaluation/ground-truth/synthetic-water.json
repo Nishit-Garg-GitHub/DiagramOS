@@ -1,0 +1,26 @@
+{
+  "image_id": "synthetic-water",
+  "split": "development",
+  "authorized": true,
+  "width": 900,
+  "height": 480,
+  "labels": [
+    {"text": "Water treatment process", "bbox": [36, 44, 326, 28]},
+    {"text": "Raw water", "bbox": [89, 208, 124, 18]},
+    {"text": "Filtration", "bbox": [397, 208, 101, 18]},
+    {"text": "Clean water", "bbox": [677, 208, 143, 18]},
+    {"text": "Flow rate", "bbox": [41, 335, 108, 18]},
+    {"text": "Q = A v", "bbox": [41, 372, 90, 21]},
+    {"text": "Outlet", "bbox": [636, 335, 73, 18]}
+  ],
+  "shapes": [
+    {"kind": "rect", "bbox": [41, 161, 222, 115]},
+    {"kind": "rect", "bbox": [335, 161, 230, 115]},
+    {"kind": "rect", "bbox": [636, 161, 222, 115]}
+  ],
+  "edges": [
+    {"from": "rect_raw", "to": "rect_filt", "directed": true},
+    {"from": "rect_filt", "to": "rect_clean", "directed": true}
+  ],
+  "protected": ["Q = A v"]
+}

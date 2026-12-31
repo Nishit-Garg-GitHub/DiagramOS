@@ -1,0 +1,23 @@
+# Copy these prompts into Codex in order
+Paste one phase at a time from project root. Do not paste the API key. For later phases, include latest test outcomes and deadline. Ask Codex to stop if prerequisites fail.
+
+## Phase 0 — boot and establish live baseline
+Read AGENTS.md and all project docs. Inspect existing starter code; do not rewrite it. Check Python/Node versions. Install backend dependencies in a venv and frontend dependencies with npm. Ensure backend/.env is ignored; let me configure key locally if missing, never print it. Confirm model via list script and verify model supports image + structured output using official docs. Run unittest suite, TypeScript check and build. Start both local servers; test /health; if I approve a live call, smoke sample using scripts.smoke and inspect actual SVG on UI. Check edit/export, invalid file and missing key. Fix bugs with tests. Report exact commands and failures/skips, elapsed run time and limitations. Stop with working baseline and a proposed first commit. Do not claim quality from contract test.
+
+## Phase 1 — independent visual evidence
+Implement independent OCR adapter and OpenCV contour/line detection for supported simple schematics. Choose OCR locally installable on Windows based on official docs; ask before adding external paid service. Emit normalized bounding boxes, OCR text/confidence if provided, line endpoints and provenance. Add debug overlay toggle for evidence, not final artwork. Associate Gemini candidate labels and shapes to evidence with explicit IoU/endpoint thresholds. Flag unmatched evidence versus hallucination risk; preserve ambiguity. Test on original synthetic image and unseen authorized images. Report real metrics only. Keep upload/key handling and existing exports intact.
+
+## Phase 2 — stable IDs and translation
+Design versioned scene graph with source transcription, IDs, source geometry, anchor/connector relationships and provenance. Add separate translation endpoint returning only label-id-to-text map; enforce exact ID reconciliation; preserve scientific notation via conservative token placeholders and round-trip tests (math, units, chemical symbols, mixed labels). A language switch must NOT rerun geometry extraction or change shape coordinates. Preserve originals and manual edits or ask before overwriting. Test Hindi, Spanish, Arabic and long labels; document RTL limitations. Verify provider failures never produce false success.
+
+## Phase 3 — collision-aware SVG editor
+Implement deterministic layout in client using actual SVG text bbox after fonts load. Search finite candidate offsets near source anchors; penalize overlap/clipping and displacement, protect graph links. Adjust leader lines only through explicit relationship mapping. Return baseline/candidate objective components, retain original if no improvement, support undo/reset. Add drag editing and selection cues with keyboard-accessible controls, no accidental layout mutation on zoom. Test long translations and intentional collisions; benchmark before/after measured counts. Keep independent native SVG output; export exactly current state.
+
+## Phase 4 — visual verification
+Add independent source evidence comparison for missing/extra label, shapes, directed arrow associations and protected spans. Mark heuristics vs human/model confidence. Optionally ask user to approve ONE correction call with mismatch evidence; compare candidate and previous and accept only if objective improves without losing required content. Preserve rollback. Add invalid/malicious provider response tests, budget/time limit, meaningful warnings. No fabricated calibration or accuracy. Show failure cases.
+
+## Phase 5 — benchmark, test and submit
+Freeze held-out dataset with provenance (12+ if available; smaller if deadline, state n), annotate ground truth and add reproducible runner per EVALUATION.md. Ask before batch paid calls; record version/model/prompt/tokens/latency/errors. Compare baseline and improved pipeline on identical cases without cherry-picking; use human bilingual review. Build a report with real values only, examples and limitations. Verify backend tests, frontend typecheck/build and live UI on unseen image. Prepare README, architecture figure, 90s walkthrough and honest submission description. Check secret exclusion and attribution.
+
+## Phase 6 — optional deployment
+Only if requested: secure service with authentication/rate limit/reverse proxy body cap, restricted CORS and environment secrets. Do not publicly expose a key-funded unauthenticated API, user images or logs. Add SVG/PNG export validation and cross-font tests. Document platform settings, actual deployment checks and known limitations; no assumptions of free hosting or available quota.

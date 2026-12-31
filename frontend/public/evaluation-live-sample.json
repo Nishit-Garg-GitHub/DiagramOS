@@ -1,0 +1,59 @@
+{
+  "image_id": "synthetic-water",
+  "split": "development",
+  "development_only": true,
+  "status": "ok",
+  "language": "Hindi",
+  "model": "gemini-3-flash-preview",
+  "latency_ms": 25876,
+  "usage": {
+    "promptTokenCount": 1419,
+    "candidatesTokenCount": 941,
+    "totalTokenCount": 7657,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 339
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1080
+      }
+    ],
+    "thoughtsTokenCount": 5297,
+    "serviceTier": "standard"
+  },
+  "ground_truth": {
+    "labels": 7,
+    "shapes": 3,
+    "edges": 2,
+    "protected": 1
+  },
+  "measured": {
+    "label_source_matches": 7,
+    "label_precision": 1.0,
+    "label_recall": 1.0,
+    "shape_matches": 3,
+    "shape_precision": 1.0,
+    "shape_recall": 1.0,
+    "edge_matches": 2,
+    "edge_precision": 1.0,
+    "edge_recall": 1.0,
+    "protected_exact": 1,
+    "protected_recall": 1.0,
+    "translation_entries_completed": 7,
+    "translation_bilingual_review": "not_run",
+    "ocr_matched_labels": 6,
+    "ocr_character_error_rate": 0.0,
+    "estimated_layout_overlaps": 0,
+    "layout_baseline_comparison": "not_available",
+    "baseline_overlap_count": null,
+    "improved_overlap_count": null
+  },
+  "limitations": [
+    "One development image; not a held-out accuracy benchmark.",
+    "OCR evidence and shape matching are reported separately from label matching.",
+    "Translation semantics require bilingual human review.",
+    "No billing cost was inferred."
+  ]
+}

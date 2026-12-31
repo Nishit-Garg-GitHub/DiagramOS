@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: diagramos-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3-flash-preview
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: DEMO_REQUESTS_PER_MINUTE
+        value: "6"
+      - key: DEMO_DAILY_LIMIT
+        value: "100"
+      - key: DEMO_GLOBAL_DAILY_LIMIT
+        value: "500"
